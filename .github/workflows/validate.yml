@@ -1,0 +1,41 @@
+name: Validate skills
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frontmatter
+        run: |
+          set -euo pipefail
+          fail=0
+          for f in skills/*/SKILL.md; do
+            dir=$(basename "$(dirname "$f")")
+            head -1 "$f" | grep -qx -- '---' || { echo "::error file=$f::missing frontmatter"; fail=1; continue; }
+            fm=$(awk 'NR>1 && /^---$/{exit} NR>1{print}' "$f")
+            for key in name description version author license; do
+              echo "$fm" | grep -q "^$key: " || { echo "::error file=$f::missing $key"; fail=1; }
+            done
+            name=$(echo "$fm" | sed -n 's/^name: //p')
+            [ "$name" = "$dir" ] || { echo "::error file=$f::name '$name' != folder '$dir'"; fail=1; }
+            len=$(echo "$fm" | sed -n 's/^description: //p' | wc -c)
+            [ "$len" -ge 50 ] && [ "$len" -le 2000 ] || { echo "::error file=$f::description length $len not in 50-2000"; fail=1; }
+          done
+          exit $fail
+      - name: Shell scripts
+        run: |
+          set -euo pipefail
+          files=$(git ls-files '*.sh')
+          [ -z "$files" ] && exit 0
+          for s in $files; do bash -n "$s"; done
+          shellcheck -S warning $files
+      - name: Secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
