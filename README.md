@@ -10,7 +10,7 @@ Two free Claude Code skills for engineers on company networks. Each one starts w
 ## Install
 
 ```bash
-git clone https://github.com/lucab85/claude-code-skills-lite.git
+git clone https://github.com/copypastelearn/claude-code-skills-lite.git
 mkdir -p ~/.claude/skills
 cp -R claude-code-skills-lite/skills/* ~/.claude/skills/
 ```
