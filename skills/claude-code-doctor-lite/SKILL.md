@@ -1,6 +1,18 @@
 ---
 name: claude-code-doctor-lite
-description: Diagnose and fix Claude Code CLI failures and apply the fix in the right order. Use whenever Claude Code (the `claude` CLI) won't connect, won't log in, won't start or behaves oddly, including "API Error: Connection dropped (ECONNRESET)", "Unable to connect to API", "Connection lost mid-response", "The response above may be incomplete", "Response stalled mid-stream", "SELF_SIGNED_CERT_IN_CHAIN", "UNABLE_TO_GET_ISSUER_CERT_LOCALLY", "Couldn't connect through your proxy", "Your organization has disabled Claude subscription access for Claude Code", "This organization has been disabled", "Your ANTHROPIC_API_KEY belongs to a disabled organization", "403 Request not allowed", "Remote Control is disabled by your organization's policy", "Remote Control requires a claude.ai subscription", "Agent process failed to restart after 5 consecutive crashes", "Apple could not verify claude is free of malware", Homebrew cask vs npm conflicts, two versions of claude, hooks not firing, or "You've hit your session limit". Also use when someone says "claude code is broken", "my subscription isn't being used", "claude doctor says…", or asks why Claude Code ignores their proxy or login.
+description: >-
+  Diagnose and fix Claude Code CLI failures and apply the fix in the right order. Use whenever Claude
+  Code (the `claude` CLI) won't connect, won't log in, won't start or behaves oddly, including "API
+  Error: Connection dropped (ECONNRESET)", "Unable to connect to API", "Connection lost mid-response",
+  "The response above may be incomplete", "Response stalled mid-stream", "SELF_SIGNED_CERT_IN_CHAIN",
+  "UNABLE_TO_GET_ISSUER_CERT_LOCALLY", "Couldn't connect through your proxy", "Your organization has
+  disabled Claude subscription access for Claude Code", "This organization has been disabled", "Your
+  ANTHROPIC_API_KEY belongs to a disabled organization", "403 Request not allowed", "Remote Control is
+  disabled by your organization's policy", "Remote Control requires a claude.ai subscription", "Agent
+  process failed to restart after 5 consecutive crashes", "Apple could not verify claude is free of
+  malware", Homebrew cask vs npm conflicts, two versions of claude, hooks not firing, or "You've hit
+  your session limit". Also use when someone says "claude code is broken", "my subscription isn't
+  being used", "claude doctor says…", or asks why Claude Code ignores their proxy or login.
 version: 1.0.0
 author: Luca Berton
 license: MIT

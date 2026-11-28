@@ -1,6 +1,18 @@
 ---
 name: corporate-tls-proxy-fixer-lite
-description: Diagnose and fix TLS trust and proxy errors caused by corporate TLS-inspecting (MITM) proxies such as Zscaler, Netskope, Blue Coat or Palo Alto, across podman/docker/skopeo, containerd, Kubernetes and OpenShift (nodes, pods, registries), git, curl, pip, npm/Node.js, Python requests, Ansible, Terraform, Java and Claude Code. Use it whenever the user pastes or describes "x509: certificate signed by unknown authority", "tls: failed to verify certificate", "self signed certificate in certificate chain", "SELF_SIGNED_CERT_IN_CHAIN", "unable to get local issuer certificate", "UNABLE_TO_GET_ISSUER_CERT_LOCALLY", "SSL certificate problem", "[SSL: CERTIFICATE_VERIFY_FAILED]", "urlopen error", "server certificate verification failed", "PKIX path building failed", "ImagePullBackOff ... x509", Claude Code "ECONNRESET" or certificate errors on a company network, or asks how to set HTTPS_PROXY / NO_PROXY / NODE_EXTRA_CA_CERTS / a custom CA bundle, or says "works in the browser but not in the terminal" or "only fails on the VPN / office network". Prefer this skill over disabling TLS verification.
+description: >-
+  Diagnose and fix TLS trust and proxy errors caused by corporate TLS-inspecting (MITM) proxies such
+  as Zscaler, Netskope, Blue Coat or Palo Alto, across podman/docker/skopeo, containerd, Kubernetes
+  and OpenShift (nodes, pods, registries), git, curl, pip, npm/Node.js, Python requests, Ansible,
+  Terraform, Java and Claude Code. Use it whenever the user pastes or describes "x509: certificate
+  signed by unknown authority", "tls: failed to verify certificate", "self signed certificate in
+  certificate chain", "SELF_SIGNED_CERT_IN_CHAIN", "unable to get local issuer certificate",
+  "UNABLE_TO_GET_ISSUER_CERT_LOCALLY", "SSL certificate problem", "[SSL: CERTIFICATE_VERIFY_FAILED]",
+  "urlopen error", "server certificate verification failed", "PKIX path building failed",
+  "ImagePullBackOff ... x509", Claude Code "ECONNRESET" or certificate errors on a company network, or
+  asks how to set HTTPS_PROXY / NO_PROXY / NODE_EXTRA_CA_CERTS / a custom CA bundle, or says "works in
+  the browser but not in the terminal" or "only fails on the VPN / office network". Prefer this skill
+  over disabling TLS verification.
 version: 1.0.0
 author: Luca Berton
 license: MIT

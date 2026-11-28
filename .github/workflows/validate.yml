@@ -28,6 +28,20 @@ jobs:
             [ "$len" -ge 50 ] && [ "$len" -le 2000 ] || { echo "::error file=$f::description length $len not in 50-2000"; fail=1; }
           done
           exit $fail
+      - name: Strict YAML frontmatter
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import glob, sys, yaml
+          bad = 0
+          for p in sorted(glob.glob("skills/*/SKILL.md")):
+              fm = open(p).read().split("---")[1]
+              try:
+                  yaml.safe_load(fm)
+              except yaml.YAMLError as e:
+                  print(f"::error file={p}::{e}"); bad = 1
+          sys.exit(bad)
+          PY
       - name: Shell scripts
         run: |
           set -euo pipefail
