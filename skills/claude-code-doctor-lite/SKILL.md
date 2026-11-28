@@ -87,6 +87,7 @@ Remote Control not available
 - User-side fixes: `claude auth login` with the claude.ai option; unset the
   variable the message names; `claude auth logout` + `claude auth login` to
   refresh entitlements; update Claude Code.
+- The org toggle is at `https://claude.ai/admin-settings/claude-code` (Owner only).
 - Org toggle, custom roles, managed `disableRemoteControl`, ZDR/HIPAA: admin
   only. Draft the request; do not edit managed settings.
 
