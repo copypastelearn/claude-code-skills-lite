@@ -1,4 +1,4 @@
-name: Validate skills
+name: Validate
 on:
   push:
   pull_request:
@@ -8,9 +8,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Frontmatter (strict YAML)
         run: |
           pip install --quiet pyyaml
@@ -38,6 +39,12 @@ jobs:
                   err(p, f"description length {n} not in 50-2000")
           sys.exit(bad)
           PY
+      - name: Hook tests
+        run: |
+          set -euo pipefail
+          python3 --version
+          git ls-files '*.py' | xargs python3 -m py_compile
+          python3 -m unittest -v
       - name: Shell scripts
         run: |
           set -euo pipefail
@@ -45,7 +52,16 @@ jobs:
           [ -z "$files" ] && exit 0
           for s in $files; do bash -n "$s"; done
           shellcheck -S warning $files
-      - name: Secrets
-        uses: gitleaks/gitleaks-action@v2
+      - name: Secrets (gitleaks)
+        # The gitleaks CLI (MIT) instead of gitleaks-action, which needs a paid licence on
+        # organisation repositories. Pinned release, checksum verified.
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo "$RUNNER_TEMP/$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$tarball"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose --exit-code 1 .
