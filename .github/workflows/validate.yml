@@ -11,35 +11,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Frontmatter
-        run: |
-          set -euo pipefail
-          fail=0
-          for f in skills/*/SKILL.md; do
-            dir=$(basename "$(dirname "$f")")
-            head -1 "$f" | grep -qx -- '---' || { echo "::error file=$f::missing frontmatter"; fail=1; continue; }
-            fm=$(awk 'NR>1 && /^---$/{exit} NR>1{print}' "$f")
-            for key in name description version author license; do
-              echo "$fm" | grep -q "^$key: " || { echo "::error file=$f::missing $key"; fail=1; }
-            done
-            name=$(echo "$fm" | sed -n 's/^name: //p')
-            [ "$name" = "$dir" ] || { echo "::error file=$f::name '$name' != folder '$dir'"; fail=1; }
-            len=$(echo "$fm" | sed -n 's/^description: //p' | wc -c)
-            [ "$len" -ge 50 ] && [ "$len" -le 2000 ] || { echo "::error file=$f::description length $len not in 50-2000"; fail=1; }
-          done
-          exit $fail
-      - name: Strict YAML frontmatter
+      - name: Frontmatter (strict YAML)
         run: |
           pip install --quiet pyyaml
           python3 - <<'PY'
-          import glob, sys, yaml
+          import glob, os, sys, yaml
           bad = 0
+          def err(p, m):
+              global bad
+              print(f"::error file={p}::{m}"); bad = 1
           for p in sorted(glob.glob("skills/*/SKILL.md")):
-              fm = open(p).read().split("---")[1]
+              text = open(p).read()
+              if not text.startswith("---\n"):
+                  err(p, "missing frontmatter"); continue
               try:
-                  yaml.safe_load(fm)
+                  fm = yaml.safe_load(text.split("---")[1]) or {}
               except yaml.YAMLError as e:
-                  print(f"::error file={p}::{e}"); bad = 1
+                  err(p, f"invalid YAML: {e}"); continue
+              for key in ("name", "description", "version", "author", "license"):
+                  if not fm.get(key):
+                      err(p, f"missing {key}")
+              if fm.get("name") != os.path.basename(os.path.dirname(p)):
+                  err(p, "name does not match folder")
+              n = len(str(fm.get("description", "")))
+              if not 50 <= n <= 2000:
+                  err(p, f"description length {n} not in 50-2000")
           sys.exit(bad)
           PY
       - name: Shell scripts
